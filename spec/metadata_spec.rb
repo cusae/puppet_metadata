@@ -149,12 +149,12 @@ describe PuppetMetadata::Metadata do
             super().merge(requirements: [
                             {
                               name: 'puppet',
-                              version_requirement: '>= 5.5.8',
+                              version_requirement: '>= 8.0.0',
                             },
                           ])
           end
 
-          it { expect(subject.requirements_with_major_versions).to eq({ 'puppet' => [5, 6, 7, 8] }) }
+          it { expect(subject.requirements_with_major_versions).to eq({ 'puppet' => [8, 9] }) }
         end
 
         context 'with OpenVox & Puppet' do

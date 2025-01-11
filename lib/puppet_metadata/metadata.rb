@@ -282,9 +282,9 @@ module PuppetMetadata
     private
 
     def major_version_for_requirement(requirement)
-      # Current latest major is 8. It is highly recommended that modules
+      # Current latest major is 9. It is highly recommended that modules
       # actually specify exact bounds, but this prevents an infinite loop.
-      end_major = (requirement.end == SemanticPuppet::Version::MAX) ? 8 : requirement.end.major
+      end_major = (requirement.end == SemanticPuppet::Version::MAX) ? 9 : requirement.end.major
 
       (requirement.begin.major..end_major).select do |major|
         requirement.include?(SemanticPuppet::Version.new(major, 0, 0)) || requirement.include?(SemanticPuppet::Version.new(major, 99, 99))

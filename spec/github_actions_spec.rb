@@ -22,11 +22,11 @@ describe PuppetMetadata::GithubActions do
       requirements: [
         {
           name: 'puppet',
-          version_requirement: '>= 3.0.0 < 9.0.0',
+          version_requirement: '>= 8.0.0 < 9.0.0',
         },
         {
           name: 'openvox',
-          version_requirement: '>= 7.0.0 < 9.0.0',
+          version_requirement: '>= 8.0.0 < 10.0.0',
         },
       ],
       operatingsystem_support: [
@@ -35,15 +35,15 @@ describe PuppetMetadata::GithubActions do
         },
         {
           operatingsystem: 'CentOS',
-          operatingsystemrelease: %w[7 8 9 10],
+          operatingsystemrelease: %w[9 10],
         },
         {
           operatingsystem: 'Debian',
-          operatingsystemrelease: %w[9 10 11 12 13],
+          operatingsystemrelease: %w[12 13],
         },
         {
           operatingsystem: 'Fedora',
-          operatingsystemrelease: %w[36 38 40 41 42 43 44],
+          operatingsystemrelease: %w[44],
         },
       ],
     }
@@ -61,19 +61,19 @@ describe PuppetMetadata::GithubActions do
 
       it { is_expected.to be_an_instance_of(Array) }
 
-      it 'is expected to contain major versions 4, 5, 6 and 7' do
+      it 'is expected to contain major versions 8 and 9' do
         expect(subject).to contain_exactly(
+          { puppet: 9, ruby: '4.0' },
           { puppet: 8, ruby: '3.2' },
-          { puppet: 7, ruby: '2.7' },
         )
       end
 
-      context 'when minimum_major_puppet_version is set to 8' do
-        let(:minimum_major_puppet_version) { '8' }
+      context 'when minimum_major_puppet_version is set to 9' do
+        let(:minimum_major_puppet_version) { '9' }
 
-        it 'is expected to contain major versions 8' do
+        it 'is expected to contain major version 9' do
           expect(subject).to contain_exactly(
-            { puppet: 8, ruby: '3.2' },
+            { puppet: 9, ruby: '4.0' },
           )
         end
       end
@@ -87,44 +87,18 @@ describe PuppetMetadata::GithubActions do
       it 'is expected to contain supported os / puppet version combinations' do
         expect(subject).to contain_exactly(
           { name: 'Distro Puppet - Archlinux rolling', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'archlinuxrolling-64' } },
-          { name: 'OpenVox 7 - CentOS 7', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'centos7-64{hostname=centos7-64-openvox7}' } },
-          { name: 'OpenVox 8 - CentOS 7', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'centos7-64{hostname=centos7-64-openvox8}' } },
-          { name: 'OpenVox 7 - CentOS 8', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'centos8-64{hostname=centos8-64-openvox7}' } },
-          { name: 'OpenVox 8 - CentOS 8', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'centos8-64{hostname=centos8-64-openvox8}' } },
-          { name: 'OpenVox 7 - CentOS 9', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'centos9-64{hostname=centos9-64-openvox7}' } },
+          { name: 'OpenVox 9 - CentOS 9', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox9', 'BEAKER_SETFILE' => 'centos9-64{hostname=centos9-64-openvox9}' } },
           { name: 'OpenVox 8 - CentOS 9', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'centos9-64{hostname=centos9-64-openvox8}' } },
-          { name: 'OpenVox 7 - CentOS 10', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'centos10-64{hostname=centos10-64-openvox7}' } },
-          { name: 'OpenVox 8 - CentOS 10', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'centos10-64{hostname=centos10-64-openvox8}' } },
-          { name: 'OpenVox 7 - Debian 11', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'debian11-64{hostname=debian11-64-openvox7}' } },
-          { name: 'OpenVox 8 - Debian 11', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'debian11-64{hostname=debian11-64-openvox8}' } },
-          { name: 'OpenVox 7 - Debian 12', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'debian12-64{hostname=debian12-64-openvox7}' } },
-          { name: 'OpenVox 8 - Debian 12', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'debian12-64{hostname=debian12-64-openvox8}' } },
-          { name: 'OpenVox 8 - Debian 13', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'debian13-64{hostname=debian13-64-openvox8}' } },
-          { name: 'OpenVox 7 - Fedora 36', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'fedora36-64{hostname=fedora36-64-openvox7}' } },
-          { name: 'OpenVox 8 - Fedora 36', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora36-64{hostname=fedora36-64-openvox8}' } },
-          { name: 'Distro Puppet - Fedora 38', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'fedora38-64' } },
-          { name: 'OpenVox 7 - Fedora 40', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'fedora40-64{hostname=fedora40-64-openvox7}' } },
-          { name: 'OpenVox 8 - Fedora 40', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora40-64{hostname=fedora40-64-openvox8}' } },
-          { name: 'OpenVox 7 - Fedora 41', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox7', 'BEAKER_SETFILE' => 'fedora41-64{hostname=fedora41-64-openvox7}' } },
-          { name: 'OpenVox 8 - Fedora 41', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora41-64{hostname=fedora41-64-openvox8}' } },
-          { name: 'OpenVox 8 - Fedora 42', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora42-64{hostname=fedora42-64-openvox8}' } },
-          { name: 'OpenVox 8 - Fedora 43', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora43-64{hostname=fedora43-64-openvox8}' } },
-          { name: 'OpenVox 8 - Fedora 44', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora44-64{hostname=fedora44-64-openvox8}' } },
-          { name: 'Puppet 7 - CentOS 7', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'centos7-64{hostname=centos7-64-puppet7}' } },
-          { name: 'Puppet 8 - CentOS 7', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'centos7-64{hostname=centos7-64-puppet8}' } },
-          { name: 'Puppet 7 - CentOS 8', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'centos8-64{hostname=centos8-64-puppet7}' } },
-          { name: 'Puppet 8 - CentOS 8', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'centos8-64{hostname=centos8-64-puppet8}' } },
-          { name: 'Puppet 7 - CentOS 9', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'centos9-64{hostname=centos9-64-puppet7}' } },
           { name: 'Puppet 8 - CentOS 9', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'centos9-64{hostname=centos9-64-puppet8}' } },
-          { name: 'Puppet 7 - Debian 11', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'debian11-64{hostname=debian11-64-puppet7}' } },
-          { name: 'Puppet 8 - Debian 11', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'debian11-64{hostname=debian11-64-puppet8}' } },
-          { name: 'Puppet 7 - Debian 12', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'debian12-64{hostname=debian12-64-puppet7}' } },
+          { name: 'OpenVox 9 - CentOS 10', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox9', 'BEAKER_SETFILE' => 'centos10-64{hostname=centos10-64-openvox9}' } },
+          { name: 'OpenVox 8 - CentOS 10', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'centos10-64{hostname=centos10-64-openvox8}' } },
+          { name: 'OpenVox 9 - Debian 12', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox9', 'BEAKER_SETFILE' => 'debian12-64{hostname=debian12-64-openvox9}' } },
+          { name: 'OpenVox 8 - Debian 12', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'debian12-64{hostname=debian12-64-openvox8}' } },
           { name: 'Puppet 8 - Debian 12', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'debian12-64{hostname=debian12-64-puppet8}' } },
-          { name: 'Puppet 7 - Fedora 36', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'fedora36-64{hostname=fedora36-64-puppet7}' } },
-          { name: 'Puppet 8 - Fedora 36', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'fedora36-64{hostname=fedora36-64-puppet8}' } },
-          { name: 'Distro Puppet - Fedora 38', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'fedora38-64' } },
-          { name: 'Puppet 7 - Fedora 40', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet7', 'BEAKER_SETFILE' => 'fedora40-64{hostname=fedora40-64-puppet7}' } },
-          { name: 'Puppet 8 - Fedora 40', env: { 'BEAKER_PUPPET_COLLECTION' => 'puppet8', 'BEAKER_SETFILE' => 'fedora40-64{hostname=fedora40-64-puppet8}' } },
+          { name: 'OpenVox 9 - Debian 13', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox9', 'BEAKER_SETFILE' => 'debian13-64{hostname=debian13-64-openvox9}' } },
+          { name: 'OpenVox 8 - Debian 13', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'debian13-64{hostname=debian13-64-openvox8}' } },
+          { name: 'OpenVox 9 - Fedora 44', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox9', 'BEAKER_SETFILE' => 'fedora44-64{hostname=fedora44-64-openvox9}' } },
+          { name: 'OpenVox 8 - Fedora 44', env: { 'BEAKER_PUPPET_COLLECTION' => 'openvox8', 'BEAKER_SETFILE' => 'fedora44-64{hostname=fedora44-64-openvox8}' } },
         )
       end
 
@@ -185,7 +159,7 @@ describe PuppetMetadata::GithubActions do
 
           it 'is expected to contain supported os / puppet version combinations with hostname option' do
             expect(subject).to include(
-              { name: 'OpenVox 8 - CentOS 10', env: { 'BEAKER_PUPPET_COLLECTION' => 'staging', 'BEAKER_SETFILE' => 'centos10-64{hostname=centos10-64-staging}' } },
+              { name: 'OpenVox 9 - CentOS 10', env: { 'BEAKER_PUPPET_COLLECTION' => 'staging', 'BEAKER_SETFILE' => 'centos10-64{hostname=centos10-64-staging}' } },
             )
             expect(subject).not_to include(
               { name: 'Distro Puppet - Archlinux rolling', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'archlinuxrolling-64' } },

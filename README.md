@@ -133,37 +133,16 @@ This generates based on metadata.json, such as [Beaker](https://github.com/voxpu
 
 ```console
 $ metadata2gha
-puppet_major_versions=[{"name":"Puppet 8","value":8,"collection":"puppet8"},{"name":"Puppet 7","value":7,"collection":"puppet7"}]
-puppet_unit_test_matrix=[{"puppet":8,"ruby":"3.2"},{"puppet":7,"ruby":"2.7"}]
-puppet_beaker_test_matrix=[{"name":"Puppet 8 - Debian 12","env":{"BEAKER_PUPPET_COLLECTION":"puppet8","BEAKER_SETFILE":"debian12-64{hostname=debian12-64-puppet8}"}},{"name":"Puppet 7 - Debian 12","env":{"BEAKER_PUPPET_COLLECTION":"puppet7","BEAKER_SETFILE":"debian12-64{hostname=debian12-64-puppet7}"}}]
-```
-
-Puppet major versions formatted for readability:
-```json
-[
-  {
-    "name": "Puppet 8",
-    "value": 8,
-    "collection": "puppet8"
-  },
-  {
-    "name": "Puppet 7",
-    "value": 7,
-    "collection": "puppet7"
-  }
-]
+puppet_unit_test_matrix=[{"puppet":9,"ruby":"4.0"}]
+puppet_beaker_test_matrix=[{"name":"OpenVox 9 - Debian 13","env":{"BEAKER_PUPPET_COLLECTION":"openvox9","BEAKER_SETFILE":"debian13-64{hostname=debian13-64-openvox9}"}}]
 ```
 
 Puppet unit test matrix formatted for readability:
 ```json
 [
   {
-    "puppet": 8,
-    "ruby": "3.2"
-  },
-  {
-    "puppet": 7,
-    "ruby": "2.7"
+    "puppet": 9,
+    "ruby": "4.0"
   }
 ]
 ```
@@ -172,17 +151,10 @@ Beaker test matrix formatted for readability
 ```json
 [
   {
-    "name": "Puppet 8 - Debian 12",
+    "name": "OpenVox 9 - Debian 13",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "puppet8",
-      "BEAKER_SETFILE": "debian12-64{hostname=debian12-64-puppet8}"
-    }
-  },
-  {
-    "name": "Puppet 7 - Debian 12",
-    "env": {
-      "BEAKER_PUPPET_COLLECTION": "puppet7",
-      "BEAKER_SETFILE": "debian12-64{hostname=debian12-64-puppet7}"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-openvox9}"
     }
   }
 ]
@@ -204,10 +176,10 @@ This results in the following JSON data
 ```json
 [
   {
-    "name": "Puppet 7 - Debian 12",
+    "name": "OpenVox 9 - Debian 13",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "puppet7",
-      "BEAKER_SETFILE": "debian12-64primary.ma{hostname=foo-puppet7}-debian12-64secondary.a{hostname=bar-puppet7}"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64primary.ma{hostname=foo-openvox9}-debian13-64secondary.a{hostname=bar-openvox9}"
     }
   }
 ]
@@ -227,34 +199,34 @@ This results in the following JSON data
 ```json
 [
   {
-    "name": "Puppet 7 - Debian 12 - MongoDB 4.4",
+    "name": "OpenVox 9 - Debian 13 - MongoDB 4.4",
     "env": {
-        "BEAKER_PUPPET_COLLECTION": "puppet7",
-        "BEAKER_SETFILE": "debian12-64{hostname=debian12-64-puppet7}",
-        "BEAKER_FACTER_mongodb_repo_version": "4.4"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-openvox9}",
+      "BEAKER_FACTER_mongodb_repo_version": "4.4"
     }
   },
   {
-    "name": "Puppet 7 - Debian 12 - MongoDB 5.0",
+    "name": "OpenVox 9 - Debian 13 - MongoDB 5.0",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "puppet7",
-      "BEAKER_SETFILE": "debian12-64{hostname=debian12-64-puppet7}",
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-openvox9}",
       "BEAKER_FACTER_mongodb_repo_version": "5.0"
     }
   },
   {
-    "name": "Puppet 7 - Debian 12 - MongoDB 6.0",
+    "name": "OpenVox 9 - Debian 13 - MongoDB 6.0",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "puppet7",
-      "BEAKER_SETFILE": "debian12-64{hostname=debian12-64-puppet7}",
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-openvox9}",
       "BEAKER_FACTER_mongodb_repo_version": "6.0"
     }
   },
   {
-    "name": "Puppet 7 - Debian 12 - MongoDB 7.0",
+    "name": "OpenVox 9 - Debian 13 - MongoDB 7.0",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "puppet7",
-      "BEAKER_SETFILE": "debian12-64{hostname=debian12-64-puppet7}",
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-openvox9}",
       "BEAKER_FACTER_mongodb_repo_version": "7.0"
     }
   }
@@ -264,37 +236,37 @@ This results in the following JSON data
 We can also limit the matrix to a specific collection:
 
 ```console
-$ metadata2gha --collection openvox8
+$ metadata2gha --collection openvox9
 ```
 
 ```
 [
   {
-    "name": "OpenVox 8 - AlmaLinux 8",
+    "name": "OpenVox 9 - AlmaLinux 8",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "openvox8",
-      "BEAKER_SETFILE": "almalinux8-64{hostname=almalinux8-64-openvox8}"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "almalinux8-64{hostname=almalinux8-64-openvox9}"
     }
   },
   {
-    "name": "OpenVox 8 - AlmaLinux 9",
+    "name": "OpenVox 9 - AlmaLinux 9",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "openvox8",
-      "BEAKER_SETFILE": "almalinux9-64{hostname=almalinux9-64-openvox8}"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "almalinux9-64{hostname=almalinux9-64-openvox9}"
     }
   },
   {
-    "name": "OpenVox 8 - CentOS 9",
+    "name": "OpenVox 9 - CentOS 9",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "openvox8",
-      "BEAKER_SETFILE": "centos9-64{hostname=centos9-64-openvox8}"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "centos9-64{hostname=centos9-64-openvox9}"
     }
   },
   {
-    "name": "OpenVox 8 - Debian 11",
+    "name": "OpenVox 9 - Debian 13",
     "env": {
-      "BEAKER_PUPPET_COLLECTION": "openvox8",
-      "BEAKER_SETFILE": "debian11-64{hostname=debian11-64-openvox8}"
+      "BEAKER_PUPPET_COLLECTION": "openvox9",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-openvox9}"
     }
   }
 ]
@@ -307,24 +279,31 @@ The idea is to test unreleased packages.
 ```
 [
   {
-    "name": "OpenVox 8 - AlmaLinux 8",
+    "name": "OpenVox 9 - AlmaLinux 8",
     "env": {
       "BEAKER_PUPPET_COLLECTION": "staging",
       "BEAKER_SETFILE": "almalinux8-64{hostname=almalinux8-64-staging}"
     }
   },
   {
-    "name": "OpenVox 8 - AlmaLinux 9",
+    "name": "OpenVox 9 - AlmaLinux 9",
     "env": {
       "BEAKER_PUPPET_COLLECTION": "staging",
       "BEAKER_SETFILE": "almalinux9-64{hostname=almalinux9-64-staging}"
     }
   },
   {
-    "name": "OpenVox 8 - CentOS 9",
+    "name": "OpenVox 9 - CentOS 9",
     "env": {
       "BEAKER_PUPPET_COLLECTION": "staging",
       "BEAKER_SETFILE": "centos9-64{hostname=centos9-64-staging}"
+    }
+  },
+  {
+    "name": "OpenVox 9 - Debian 13",
+    "env": {
+      "BEAKER_PUPPET_COLLECTION": "staging",
+      "BEAKER_SETFILE": "debian13-64{hostname=debian13-64-staging}"
     }
   }
 ]
@@ -340,16 +319,16 @@ $ puppet-metadata gitlab-ci --include .gitlab/ci/puppet.yml
 ---
 include:
 - local: ".gitlab/ci/puppet.yml"
-Unit OpenVox 8 (Ruby 3.2):
+Unit OpenVox 9 (Ruby 4.0):
   extends: ".puppet-unit"
   variables:
-    RUBY_VERSION: '3.2'
-    OPENVOX_GEM_VERSION: "~> 8.0"
-OpenVox 8 - Debian 12:
+    RUBY_VERSION: '4.0'
+    OPENVOX_GEM_VERSION: "~> 9.0"
+OpenVox 9 - Debian 13:
   extends: ".puppet-beaker"
   variables:
-    BEAKER_PUPPET_COLLECTION: openvox8
-    BEAKER_SETFILE: debian12-64{hostname=debian12-64-openvox8}
+    BEAKER_PUPPET_COLLECTION: openvox9
+    BEAKER_SETFILE: debian13-64{hostname=debian13-64-openvox9}
 ```
 
 It accepts the same `--collection`, `--domain`, `--minimum-major-puppet-version`, `--beaker-facter` and `--beaker-hosts` options as `metadata2gha`.
