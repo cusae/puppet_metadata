@@ -4,7 +4,10 @@ module PuppetMetadata
     DEFAULT_BEAKER_HYPERVISOR = 'container_podman'
 
     # Hypervisors which can run FreeBSD guests.
-    FREEBSD_HYPERVISORS = %w[vmpooler vagrant_libvirt].freeze
+    FREEBSD_HYPERVISORS = %w[vagrant_libvirt].freeze
+
+    # The FreeBSD ports package which provides the OpenVox agent.
+    FREEBSD_PUPPET_PACKAGE = 'sysutils/openvox-agent8'
 
     attr_reader :metadata, :options
 
@@ -135,6 +138,7 @@ module PuppetMetadata
       beaker_os_releases(at) do |os, release, implementation|
         next if requirement_name_version_below_minimum?(implementation[:value])
         next if os == 'FreeBSD' && !freebsd_hypervisor_supported?
+        next if os == 'FreeBSD' && options[:beaker_box_url].to_s.empty?
 
         setfile = os_release_to_beaker_setfile(os, release, implementation[:collection])
         next unless setfile
@@ -144,6 +148,7 @@ module PuppetMetadata
           'BEAKER_PUPPET_COLLECTION' => implementation[:collection],
           'BEAKER_SETFILE' => setfile[0],
         }
+        env['BEAKER_PUPPET_PACKAGE_NAME'] = FREEBSD_PUPPET_PACKAGE if os == 'FreeBSD'
 
         if options[:beaker_facter]
           fact, label, values = options[:beaker_facter]
@@ -176,12 +181,15 @@ module PuppetMetadata
     end
 
     def os_release_to_beaker_setfile(os, release, puppet_collection)
+      box_url = options[:beaker_box_url]&.gsub('%{release}', release)
+
       PuppetMetadata::Beaker.os_release_to_setfile(
         os,
         release,
         domain: options[:domain],
         puppet_version: puppet_collection,
         hosts: options[:beaker_hosts],
+        settings: box_url ? { box_url: box_url } : {},
       )
     end
   end

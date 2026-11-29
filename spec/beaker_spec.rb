@@ -23,6 +23,10 @@ describe PuppetMetadata::Beaker do
 
     it { expect(described_class.os_supported?('FreeBSD')).to be true }
 
+    it {
+      expect(described_class.os_release_to_setfile('FreeBSD', '15', settings: { box_url: 'https://example.com/freebsd15.box' })).to eq(['freebsd15-64{box_url=https://example.com/freebsd15.box}', 'FreeBSD 15'])
+    }
+
     it { expect(described_class.os_release_to_setfile('SLES', '11')).to be_nil }
 
     context 'with domain' do

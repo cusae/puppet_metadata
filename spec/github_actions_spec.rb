@@ -137,10 +137,12 @@ describe PuppetMetadata::GithubActions do
           )
         end
 
+        let(:box_url) { 'https://example.com/freebsd%{release}.box' }
+
         let(:freebsd_jobs) do
           [
-            { name: 'Distro Puppet - FreeBSD 14', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'freebsd14-64' } },
-            { name: 'Distro Puppet - FreeBSD 15', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'freebsd15-64' } },
+            { name: 'Distro Puppet - FreeBSD 14', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_PUPPET_PACKAGE_NAME' => 'sysutils/openvox-agent8', 'BEAKER_SETFILE' => 'freebsd14-64{box_url=https://example.com/freebsd14.box}' } },
+            { name: 'Distro Puppet - FreeBSD 15', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_PUPPET_PACKAGE_NAME' => 'sysutils/openvox-agent8', 'BEAKER_SETFILE' => 'freebsd15-64{box_url=https://example.com/freebsd15.box}' } },
           ]
         end
 
@@ -152,7 +154,7 @@ describe PuppetMetadata::GithubActions do
         end
 
         context 'when beaker_hypervisor is container_podman' do
-          let(:options) { super().merge(beaker_hypervisor: 'container_podman') }
+          let(:options) { super().merge(beaker_hypervisor: 'container_podman', beaker_box_url: box_url) }
 
           it 'does not emit FreeBSD jobs' do
             expect(subject).to be_empty
@@ -161,23 +163,34 @@ describe PuppetMetadata::GithubActions do
         end
 
         context 'when beaker_hypervisor is vmpooler' do
-          let(:options) { super().merge(beaker_hypervisor: 'vmpooler') }
+          let(:options) { super().merge(beaker_hypervisor: 'vmpooler', beaker_box_url: box_url) }
 
-          it 'emits FreeBSD 14 and FreeBSD 15 jobs' do
-            expect(subject).to contain_exactly(*freebsd_jobs)
+          it 'does not emit FreeBSD jobs' do
+            expect(subject).to be_empty
+            expect(subject).not_to include(*freebsd_jobs)
           end
         end
 
         context 'when beaker_hypervisor is vagrant_libvirt' do
-          let(:options) { super().merge(beaker_hypervisor: 'vagrant_libvirt') }
+          context 'with a box_url' do
+            let(:options) { super().merge(beaker_hypervisor: 'vagrant_libvirt', beaker_box_url: box_url) }
 
-          it 'emits FreeBSD 14 and FreeBSD 15 jobs' do
-            expect(subject).to contain_exactly(*freebsd_jobs)
+            it 'emits FreeBSD 14 and FreeBSD 15 jobs' do
+              expect(subject).to contain_exactly(*freebsd_jobs)
+            end
+          end
+
+          context 'without a box_url' do
+            let(:options) { super().merge(beaker_hypervisor: 'vagrant_libvirt') }
+
+            it 'does not emit FreeBSD jobs' do
+              expect(subject).to be_empty
+            end
           end
         end
 
         context 'when beaker_hypervisor cannot run FreeBSD' do
-          let(:options) { super().merge(beaker_hypervisor: 'vagrant_virtualbox') }
+          let(:options) { super().merge(beaker_hypervisor: 'vagrant_virtualbox', beaker_box_url: box_url) }
 
           it 'does not emit FreeBSD jobs' do
             expect(subject).to be_empty
