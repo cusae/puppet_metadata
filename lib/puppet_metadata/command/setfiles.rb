@@ -14,6 +14,8 @@ class SetfilesCommand < PuppetMetadata::BaseCommand
       minimum_major_puppet_version: nil,
       beaker_fact: nil,
       beaker_hosts: nil,
+      # Local beaker use can run FreeBSD; do not apply the metadata2gha podman default.
+      beaker_hypervisor: 'vagrant_libvirt',
     }
 
     metadata.github_actions(options).outputs[:puppet_beaker_test_matrix].each do |os|

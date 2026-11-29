@@ -23,6 +23,8 @@ Gem::Specification.new do |s|
   s.extra_rdoc_files = ['README.md']
   s.rdoc_options << '--main' << 'README.md'
 
+  # TODO: raise to >= 3.8.2 when released. The Gemfile pins git master for FreeBSD 14/15 tokens.
+  s.add_dependency 'beaker-hostgenerator', '>= 3.8.1'
   s.add_dependency 'metadata-json-lint', '>= 2.0', '< 6'
   s.add_dependency 'semantic_puppet', '~> 1.0'
 

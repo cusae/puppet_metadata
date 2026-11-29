@@ -128,6 +128,64 @@ describe PuppetMetadata::GithubActions do
         )
       end
 
+      context 'with FreeBSD' do
+        let(:metadata) do
+          super().merge(
+            operatingsystem_support: [
+              { operatingsystem: 'FreeBSD', operatingsystemrelease: %w[14 15] },
+            ],
+          )
+        end
+
+        let(:freebsd_jobs) do
+          [
+            { name: 'Distro Puppet - FreeBSD 14', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'freebsd14-64' } },
+            { name: 'Distro Puppet - FreeBSD 15', env: { 'BEAKER_PUPPET_COLLECTION' => 'none', 'BEAKER_SETFILE' => 'freebsd15-64' } },
+          ]
+        end
+
+        context 'with default container_podman hypervisor' do
+          it 'does not emit FreeBSD jobs' do
+            expect(subject).to be_empty
+            expect(subject).not_to include(*freebsd_jobs)
+          end
+        end
+
+        context 'when beaker_hypervisor is container_podman' do
+          let(:options) { super().merge(beaker_hypervisor: 'container_podman') }
+
+          it 'does not emit FreeBSD jobs' do
+            expect(subject).to be_empty
+            expect(subject).not_to include(*freebsd_jobs)
+          end
+        end
+
+        context 'when beaker_hypervisor is vmpooler' do
+          let(:options) { super().merge(beaker_hypervisor: 'vmpooler') }
+
+          it 'emits FreeBSD 14 and FreeBSD 15 jobs' do
+            expect(subject).to contain_exactly(*freebsd_jobs)
+          end
+        end
+
+        context 'when beaker_hypervisor is vagrant_libvirt' do
+          let(:options) { super().merge(beaker_hypervisor: 'vagrant_libvirt') }
+
+          it 'emits FreeBSD 14 and FreeBSD 15 jobs' do
+            expect(subject).to contain_exactly(*freebsd_jobs)
+          end
+        end
+
+        context 'when beaker_hypervisor cannot run FreeBSD' do
+          let(:options) { super().merge(beaker_hypervisor: 'vagrant_virtualbox') }
+
+          it 'does not emit FreeBSD jobs' do
+            expect(subject).to be_empty
+            expect(subject).not_to include(*freebsd_jobs)
+          end
+        end
+      end
+
       context 'with beaker_facter option' do
         let(:options) { super().merge(beaker_facter: ['pulpcore_version', 'Pulp', %w[2 3]]) }
 

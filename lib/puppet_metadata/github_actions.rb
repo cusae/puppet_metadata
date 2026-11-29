@@ -1,5 +1,11 @@
 module PuppetMetadata
   class GithubActions
+    # The default hypervisor for Beaker matrix generation.
+    DEFAULT_BEAKER_HYPERVISOR = 'container_podman'
+
+    # Hypervisors which can run FreeBSD guests.
+    FREEBSD_HYPERVISORS = %w[vmpooler vagrant_libvirt].freeze
+
     attr_reader :metadata, :options
 
     # @param [PuppetMetadata::Metadata] metadata
@@ -114,6 +120,9 @@ module PuppetMetadata
                   yield [os, release, distro_puppet_version.merge(value: puppet_version[:value])]
                 end
               end
+
+              # FreeBSD has no Puppet AIO build in PuppetMetadata::AIO; use the distro puppet package.
+              yield [os, release, distro_puppet_version] if os == 'FreeBSD' && !collection
             end
           end
         end
@@ -125,6 +134,7 @@ module PuppetMetadata
 
       beaker_os_releases(at) do |os, release, implementation|
         next if requirement_name_version_below_minimum?(implementation[:value])
+        next if os == 'FreeBSD' && !freebsd_hypervisor_supported?
 
         setfile = os_release_to_beaker_setfile(os, release, implementation[:collection])
         next unless setfile
@@ -158,6 +168,11 @@ module PuppetMetadata
       return false unless version && options[:minimum_major_puppet_version]
 
       Gem::Version.new(version) < Gem::Version.new(options[:minimum_major_puppet_version])
+    end
+
+    def freebsd_hypervisor_supported?
+      hypervisor = options[:beaker_hypervisor] || DEFAULT_BEAKER_HYPERVISOR
+      FREEBSD_HYPERVISORS.include?(hypervisor)
     end
 
     def os_release_to_beaker_setfile(os, release, puppet_collection)

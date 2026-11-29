@@ -8,6 +8,7 @@ options = {
   minimum_major_puppet_version: nil,
   beaker_fact: nil,
   beaker_hosts: nil,
+  beaker_hypervisor: PuppetMetadata::GithubActions::DEFAULT_BEAKER_HYPERVISOR,
 }
 
 OptionParser.new do |opts|
@@ -25,6 +26,7 @@ OptionParser.new do |opts|
       options[:beaker_facter] = [fact, label, values.split(',')]
     end
   end
+  opts.on('--beaker-hypervisor VALUE', 'The beaker hypervisor used to run tests. FreeBSD jobs are only emitted for vmpooler or vagrant_libvirt') { |opt| options[:beaker_hypervisor] = opt }
   opts.on('--beaker-hosts HOSTNAME:ROLES;HOSTNAME:ROLES;...', 'Expand the setfile string to create multiple hosts with custom roles. Roles string; see beaker-hostgenerator') do |opt|
     if opt != 'false'
       beaker_hosts = {}
